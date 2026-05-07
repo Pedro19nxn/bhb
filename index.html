@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nuestro Universo</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+:root{
+    --pink:#ff7ad9;
+    --purple:#8f5cff;
+    --blue:#5edfff;
+    --white:#ffffff;
+    --dark:#04040d;
+}
+
+body{
+    background:#02020a;
+    color:white;
+    overflow-x:hidden;
+    font-family:'Poppins',sans-serif;
+}
+
+body::-webkit-scrollbar{
+    width:10px;
+}
+
+body::-webkit-scrollbar-thumb{
+    background:linear-gradient(var(--pink),var(--purple));
+    border-radius:20px;
+}
+
+/* ========================================= */
+/* BACKGROUND ESTRELLAS */
+/* ========================================= */
+
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    z-index:-10;
+    overflow:hidden;
+}
+
+.star{
+    position:absolute;
+    background:white;
+    border-radius:50%;
+    animation:twinkle linear infinite;
+}
+
+@keyframes twinkle{
+    0%{opacity:0.2; transform:scale(1);}
+    50%{opacity:1; transform:scale(1.6);}
+    100%{opacity:0.2; transform:scale(1);}
+}
+
+.nebula{
+    position:fixed;
+    width:800px;
+    height:800px;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:0.25;
+    z-index:-9;
+}
+
+.nebula.one{
+    background:#ff4fd8;
+    top:-200px;
+    left:-200px;
+    animation:floatNebula 18s ease-in-out infinite;
+}
+
+.nebula.two{
+    background:#5d6bff;
+    bottom:-250px;
+    right:-200px;
+    animation:floatNebula 20s ease-in-out infinite;
+}
+
+@keyframes floatNebula{
+    0%{transform:translateY(0px) translateX(0px) scale(1);}
+    50%{transform:translateY(40px) translateX(20px) scale(1.08);}
+    100%{transform:translateY(0px) translateX(0px) scale(1);}
+}
+
+/* ========================================= */
+/* SECTIONS */
+/* ========================================= */
+
+section{
+    min-height:100vh;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:100px 10%;
+    position:relative;
+}
+
+.content{
+    max-width:900px;
+    text-align:center;
+    animation:fadeUp 1.5s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(60px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0px);
+    }
+}
+
+.main-title{
+    font-size:clamp(3rem,8vw,7rem);
+    font-family:'Cinzel',serif;
+    line-height:1.1;
+    margin-bottom:30px;
+    text-shadow:
+    0 0 10px rgba(255,255,255,0.8),
+    0 0 20px rgba(255,122,217,0.6),
+    0 0 40px rgba(143,92,255,0.6);
+}
+
+.subtitle{
+    font-size:1.2rem;
+    line-height:2;
+    color:rgba(255,255,255,0.8);
+    margin-bottom:40px;
+}
+
+/* ========================================= */
+/* BOTONES */
+/* ========================================= */
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:18px 42px;
+    border-radius:999px;
+    border:none;
+    cursor:pointer;
+    font-size:1rem;
+    font-weight:600;
+    color:white;
+    background:linear-gradient(135deg,var(--pink),var(--purple));
+    box-shadow:
+    0 0 20px rgba(255,122,217,0.5),
+    0 0 40px rgba(143,92,255,0.3);
+    transition:0.4s ease;
+    text-decoration:none;
+    position:relative;
+    overflow:hidden;
+}
+
+.btn::before{
+    content:'';
+    position:absolute;
+    width:180%;
+    height:180%;
+    background:rgba(255,255,255,0.15);
+    transform:rotate(45deg);
+    top:-120%;
+    left:-120%;
+    transition:0.6s;
+}
+
+.btn:hover::before{
+    top:20%;
+    left:20%;
+}
+
+.btn:hover{
+    transform:translateY(-6px) scale(1.05);
+    box-shadow:
+    0 0 30px rgba(255,122,217,0.9),
+    0 0 60px rgba(143,92,255,0.8);
+}
+
+/* ========================================= */
+/* HERO */
+/* ========================================= */
+
+.hero{
+    background:
+    radial-gradient(circle at center, rgba(92,64,255,0.25), transparent 40%),
+    radial-gradient(circle at top, rgba(255,0,187,0.2), transparent 35%),
+    #02020a;
+}
+
+.glow-ring{
+    position:absolute;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,0.08);
+    animation:spin 20s linear infinite;
+}
+
+.glow-ring::before{
+    content:'';
+    position:absolute;
+    inset:-20px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,0.05);
+}
+
+@keyframes spin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+/* ========================================= */
+/* PLANET CARDS */
+/* ========================================= */
+
+.planet-section{
+    flex-direction:column;
+    gap:50px;
+}
+
+.planet-image{
+    width:min(500px,90vw);
+    animation:planetFloat 7s ease-in-out infinite;
+    filter:drop-shadow(0 0 40px rgba(255,255,255,0.25));
+}
+
+@keyframes planetFloat{
+    0%{transform:translateY(0px) rotate(0deg);}
+    50%{transform:translateY(-25px) rotate(2deg);}
+    100%{transform:translateY(0px) rotate(0deg);}
+}
+
+.section-title{
+    font-size:clamp(2rem,5vw,4rem);
+    font-family:'Cinzel',serif;
+    margin-bottom:20px;
+}
+
+.section-text{
+    max-width:850px;
+    line-height:2;
+    color:rgba(255,255,255,0.82);
+    font-size:1.1rem;
+}
+
+/* ========================================= */
+/* GLASS */
+/* ========================================= */
+
+.glass{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.12);
+    backdrop-filter:blur(20px);
+    border-radius:30px;
+    padding:40px;
+    box-shadow:0 0 40px rgba(0,0,0,0.4);
+}
+
+/* ========================================= */
+/* FORM */
+/* ========================================= */
+
+.form-container{
+    width:min(800px,100%);
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+}
+
+.input-group{
+    display:flex;
+    flex-direction:column;
+    text-align:left;
+    gap:10px;
+}
+
+label{
+    font-size:1rem;
+    color:white;
+}
+
+input,
+textarea{
+    width:100%;
+    border:none;
+    outline:none;
+    padding:20px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.08);
+    color:white;
+    font-size:1rem;
+    border:1px solid rgba(255,255,255,0.1);
+    transition:0.3s ease;
+}
+
+textarea{
+    min-height:160px;
+    resize:none;
+}
+
+input:focus,
+textarea:focus{
+    border:1px solid rgba(255,122,217,0.8);
+    box-shadow:0 0 25px rgba(255,122,217,0.25);
+}
+
+/* ========================================= */
+/* FINAL */
+/* ========================================= */
+
+.final-message{
+    font-size:clamp(2rem,6vw,5rem);
+    line-height:1.5;
+    font-family:'Cinzel',serif;
+    text-shadow:
+    0 0 10px rgba(255,255,255,0.6),
+    0 0 30px rgba(255,122,217,0.5);
+}
+
+.small{
+    margin-top:30px;
+    color:rgba(255,255,255,0.7);
+    line-height:2;
+}
+
+/* ========================================= */
+/* SCROLL INDICATOR */
+/* ========================================= */
+
+.scroll{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    color:rgba(255,255,255,0.6);
+    font-size:0.9rem;
+    animation:scrollMove 2s ease infinite;
+}
+
+.scroll-line{
+    width:2px;
+    height:60px;
+    background:linear-gradient(transparent,white);
+}
+
+@keyframes scrollMove{
+    0%{transform:translateX(-50%) translateY(0px);}
+    50%{transform:translateX(-50%) translateY(10px);}
+    100%{transform:translateX(-50%) translateY(0px);}
+}
+
+/* ========================================= */
+/* RESPONSIVE */
+/* ========================================= */
+
+@media(max-width:768px){
+
+section{
+    padding:100px 7%;
+}
+
+.glass{
+    padding:25px;
+}
+
+.subtitle,
+.section-text{
+    font-size:1rem;
+    line-height:1.9;
+}
+
+.btn{
+    width:100%;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- ====================================== -->
+<!-- ESTRELLAS -->
+<!-- ====================================== -->
+
+<div class="stars" id="stars"></div>
+<div class="nebula one"></div>
+<div class="nebula two"></div>
+
+<!-- ====================================== -->
+<!-- HERO -->
+<!-- ====================================== -->
+
+<section class="hero">
+
+<div class="glow-ring"></div>
+
+<div class="content">
+
+<h1 class="main-title">
+El Universo<br>
+TU
+</h1>
+
+<p class="subtitle">
+Dicen que el universo es infinito<br>
+pero jamás imaginé encontrar algo más inmenso que él.<br><br>
+Y entonces apareciste tú.
+</p>
+
+<a href="#earth" class="btn">
+💫 Comenzar el viaje cachetes
+</a>
+
+</div>
+
+<div class="scroll">
+<span>desliza</span>
+<div class="scroll-line"></div>
+</div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- TIERRA -->
+<!-- ====================================== -->
+
+<section class="planet-section" id="earth">
+
+<img src="TIERRA.png" class="planet-image">
+
+<div class="glass content">
+<h2 class="section-title">🌍 La Tierra</h2>
+
+<p class="section-text">
+Entre millones de planetas que hay amor
+entre galaxias enteras flotando en el vacío por ahi
+justamente aquí fue donde apareció la única persona capaz de cambiar completamente mi vida, donde encontre el amor de mi vida,
+<br><br>
+Y es increíble pensar que entre todo lo que existe allá afuera,
+el destino eligió cruzar nuestros caminos.
+<br><br>
+Porque mientras el universo seguía expandiéndose,
+mi corazón empezó a girar alrededor de ti.
+<br><br>
+De todos los lugares posibles del universo.
+mi lugar favorito terminó siendo donde estás tú amor..
+</p>
+</div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- GALAXIA -->
+<!-- ====================================== -->
+
+<section class="planet-section">
+
+<img src="GALAXIA.png" class="planet-image">
+
+<div class="glass content">
+<h2 class="section-title">🌌 Las Galaxias</h2>
+
+<p class="section-text">
+Las galaxias iluminan el vacío del universo con millones de estrellas amor
+pero tú iluminas algo mucho más importante y
+mi vida entera.
+<br><br>
+Porque ningún rincón del universo logra brillar tanto como tú cuando sonríes.
+<br><br>
+Y aunque existan miles de millones de galaxias,
+ninguna se siente tan hermosa como el amor que crece dentro de mí cada vez que pienso en ti.
+<br><br>
+Tú convertiste mis días normales
+en algo digno de admirarse desde cualquier universo y cada rincon amor..
+</p>
+</div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- ESTRELLA -->
+<!-- ====================================== -->
+
+<section class="planet-section">
+
+<img src="MAMA.PNG" class="planet-image">
+
+<div class="glass content">
+<h2 class="section-title">⭐ Las Estrellas</h2>
+
+<p class="section-text">
+Existen estrellas que llevan millones de años brillando en el universo y no mueren
+pero ninguna logra compararse con la luz que trajiste a mi corazón y a mi vida
+<br><br>
+Porque desde que llegaste,
+todo dentro de mí se volvió más bonito y diste vida a mi corazon
+<br><br>
+Tus ojos tienen algo que ni siquiera las estrellas más lejanas pueden explicar.
+Una calma 
+una paz
+una sensación de hogar de que aqui es..
+<br><br>
+Y desde que apareciste,
+mi universo dejó de sentirse vacío.
+</p>
+</div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- SATURNO -->
+<!-- ====================================== -->
+
+<section class="planet-section">
+
+<img src="SATURNO.png" class="planet-image">
+
+<div class="glass content">
+<h2 class="section-title">🪐 Saturno</h2>
+
+<p class="section-text">
+Saturno tiene los anillos más hermosos del sistema solar y no dudo que del universo
+pero jamás podrán compararse con la perfección de tu existencia y de tu bellesa amor
+<br><br>
+Porque incluso el universo entero parece quedarse pequeño cuando hablo de ti.
+<br><br>
+A veces intento encontrar palabras para describirte 
+pero ninguna es suficiente la verdad amor.
+<br><br>
+Porque hay personas normales
+pero luego estás tú,
+que pareces salida directamente de un sueño creado por las estrella..
+</p>
+</div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- AGUJERO NEGRO -->
+<!-- ====================================== -->
+
+<section class="planet-section">
+
+<img src="O.PNG" class="planet-image">
+
+<div class="glass content">
+<h2 class="section-title">☄️ El Agujero Negro</h2>
+
+<p class="section-text">
+Los agujeros negros atraen todo hacia ellos, hasta la misma luz
+igual que tú atraes cada pensamiento mío mi amor.
+<br><br>
+Sin importar dónde esté pero
+siempre termino pensando en ti.
+<br><br>
+Porque tienes algo imposible de explicar o decir pero 
+algo que me hace volver a ti una y otra vez amor
+<br><br>
+Como si mi corazón hubiera encontrado finalmente el lugar al que pertenece y estoy seguro de que es..
+</p>
+</div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- MENSAJE -->
+<!-- ====================================== -->
+
+<section>
+
+<div class="glass content">
+
+<h2 class="section-title">
+💖 Y Entonces Lo Entendí bb
+</h2>
+
+<p class="section-text">
+El universo podrá ser infinito y mass grande de lo que piensas..
+las galaxias podrán existir durante miles de millones de años y
+las estrellas podrán iluminar el vacío eterno...
+<br><br>
+pero jamás habrá algo más grande y
+más hermoso
+ni más importante para mí
+que tú en mi vida, eres mi universo amor..
+</p>
+
+</div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- FORMULARIO -->
+<!-- ====================================== -->
+
+<section>
+
+<div class="glass form-container">
+
+<div class="content">
+<h2 class="section-title">
+✨ Ahora Quiero Conocer Tu Universo Y Tu corazon bb
+</h2>
+
+<p class="section-text" style="margin-bottom:40px;">
+Quiero conocer todo lo que sientes,
+porque tu corazón es el lugar más bonito que existe para mí amor
+</p>
+</div>
+
+<form action="pedrosaidsp@gmail.com" method="POST">
+
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_template" value="table">
+
+<div class="input-group">
+<label>💌 ¿Qué sentiste cuando nos conocimos?</label>
+<textarea name="Que_sentiste"></textarea>
+</div>
+
+<div class="input-group">
+<label>🌌 ¿Cuál es tu recuerdo favorito conmigo?</label>
+<textarea name="Recuerdo_favorito"></textarea>
+</div>
+
+<div class="input-group">
+<label>⭐ ¿Qué soy para ti en tu vida amor?</label>
+<textarea name="Que_soy_para_ti"></textarea>
+</div>
+
+<div class="input-group">
+<label>💖 ¿Crees que el destino nos unió?</label>
+<textarea name="Destino"></textarea>
+</div>
+
+<div class="input-group">
+<label>✨ Escribe aquí todo lo que sientes pol miiii…</label>
+<textarea name="Mensaje_Final"></textarea>
+</div>
+
+<button type="submit" class="btn">
+🌌 Enviar Mi Universo
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- FINAL -->
+<!-- ====================================== -->
+
+<section>
+
+<div class="content">
+
+<h2 class="final-message">
+De todos los universos posibles…<br>
+siempre te elegiría a ti.
+</h2>
+
+<p class="small">
+Y si volviera a nacer mil veces,
+volvería a buscarte en cada galaxia.
+</p>
+
+</div>
+
+</section>
+
+<script>
+
+// =====================================
+// INTRO CINEMÁTICA
+// =====================================
+
+const intro = document.createElement('div');
+intro.innerHTML = `
+<div id="intro-screen" style="
+position:fixed;
+inset:0;
+background:#000;
+z-index:99999;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+transition:2s ease;
+">
+
+<h1 style="
+font-size:clamp(2.5rem,7vw,6rem);
+font-family:Cinzel, serif;
+text-align:center;
+line-height:1.4;
+text-shadow:0 0 20px rgba(255,255,255,0.8);
+animation:pulse 2s ease infinite;
+">
+✨ Bienvenida al Universo ✨
+</h1>
+
+<p style="
+margin-top:20px;
+font-size:1.1rem;
+color:rgba(255,255,255,0.7);
+text-align:center;
+max-width:700px;
+line-height:2;
+padding:0 20px;
+">
+Prepárate para viajar entre galaxias,
+estrellas y emociones.
+Porque esta historia…
+siempre ha tratado de ti.
+</p>
+
+</div>
+`;
+
+document.body.appendChild(intro);
+
+setTimeout(()=>{
+
+    document.getElementById('intro-screen').style.opacity = '0';
+
+    setTimeout(()=>{
+        document.getElementById('intro-screen').remove();
+    },2000)
+
+},4000);
+
+// =====================================
+// ESTRELLAS FUGACES
+// =====================================
+
+setInterval(()=>{
+
+    const meteor = document.createElement('div');
+
+    meteor.style.position = 'fixed';
+    meteor.style.top = Math.random() * window.innerHeight + 'px';
+    meteor.style.left = '-200px';
+    meteor.style.width = '200px';
+    meteor.style.height = '2px';
+    meteor.style.background = 'linear-gradient(90deg, white, transparent)';
+    meteor.style.transform = 'rotate(-25deg)';
+    meteor.style.zIndex = '999';
+    meteor.style.opacity = '0.8';
+    meteor.style.pointerEvents = 'none';
+    meteor.style.transition = '2s linear';
+
+    document.body.appendChild(meteor);
+
+    setTimeout(()=>{
+        meteor.style.left = '120%';
+        meteor.style.top = meteor.offsetTop + 300 + 'px';
+    },50);
+
+    setTimeout(()=>{
+        meteor.remove();
+    },2500)
+
+},3500);
+
+// =====================================
+// CURSOR PARTICLES
+// =====================================
+
+window.addEventListener('mousemove',(e)=>{
+
+    const particle = document.createElement('div');
+
+    particle.style.position = 'fixed';
+    particle.style.left = e.clientX + 'px';
+    particle.style.top = e.clientY + 'px';
+    particle.style.width = '8px';
+    particle.style.height = '8px';
+    particle.style.borderRadius = '50%';
+    particle.style.background = 'rgba(255,255,255,0.8)';
+    particle.style.boxShadow = '0 0 20px rgba(255,255,255,1)';
+    particle.style.pointerEvents = 'none';
+    particle.style.zIndex = '9999';
+    particle.style.transition = '1s ease-out';
+
+    document.body.appendChild(particle);
+
+    setTimeout(()=>{
+        particle.style.opacity = '0';
+        particle.style.transform = 'scale(0)';
+    },50)
+
+    setTimeout(()=>{
+        particle.remove();
+    },1000)
+
+});
+
+// =====================================
+// CREAR ESTRELLAS
+// =====================================
+
+const starsContainer = document.getElementById('stars');
+
+for(let i = 0; i < 250; i++){
+
+    const star = document.createElement('div');
+    star.classList.add('star');
+
+    const size = Math.random() * 3;
+
+    star.style.width = `${size}px`;
+    star.style.height = `${size}px`;
+
+    star.style.top = `${Math.random() * 100}%`;
+    star.style.left = `${Math.random() * 100}%`;
+
+    star.style.animationDuration = `${2 + Math.random() * 6}s`;
+
+    starsContainer.appendChild(star);
+}
+
+// =====================================
+// EFECTO PARALLAX
+// =====================================
+
+window.addEventListener('mousemove', (e)=>{
+
+    const x = e.clientX / window.innerWidth;
+    const y = e.clientY / window.innerHeight;
+
+    document.querySelectorAll('.planet-image').forEach((img)=>{
+
+        img.style.transform = `translate(${x * 15}px, ${y * 15}px)`;
+
+    });
+
+});
+
+// =====================================
+// FADE IN AL SCROLL
+// =====================================
+
+const observer = new IntersectionObserver((entries)=>{
+
+    entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = 'translateY(0px)';
+        }
+
+    });
+
+},{threshold:0.2});
+
+const sections = document.querySelectorAll('.glass, .planet-image');
+
+sections.forEach((el)=>{
+
+    el.style.opacity = 0;
+    el.style.transform = 'translateY(80px)';
+    el.style.transition = '1.2s ease';
+
+    observer.observe(el);
+
+});
+
+</script>
+
+</body>
+</html>
